@@ -15,7 +15,36 @@ export const SHOP_TAGLINE = 'Everything you need is here on our single shopping 
 /** Build credit shown in the footer. */
 export const BUILT_BY = 'KM Solutions';
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const LOCAL_SITE_URL = 'http://localhost:3000';
+
+/**
+ * Canonical site origin, used for metadataBase, OpenGraph and the sitemap.
+ *
+ * Never throws: a value pasted without a protocol ("my-shop.vercel.app") or an
+ * outright malformed one falls back rather than breaking the build — an
+ * unguarded `new URL()` here fails Next's page-data collection with a bare
+ * "Failed to collect page data for /_not-found".
+ */
+function resolveSiteUrl(): string {
+  const candidate =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    // Vercel exposes these without a protocol.
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : '') ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '') ||
+    LOCAL_SITE_URL;
+
+  const withProtocol = /^https?:\/\//i.test(candidate) ? candidate : `https://${candidate}`;
+
+  try {
+    return new URL(withProtocol).origin;
+  } catch {
+    return LOCAL_SITE_URL;
+  }
+}
+
+export const SITE_URL = resolveSiteUrl();
 
 /** Bank details shown to customers who pick transfer payment. */
 export const BANK_TRANSFER = {

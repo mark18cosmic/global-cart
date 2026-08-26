@@ -1,7 +1,16 @@
 /** @type {import('next').NextConfig} */
-const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
-  : null;
+/** Tolerate an unset or malformed Supabase URL rather than failing the build. */
+function supabaseImageHost() {
+  const raw = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  if (!raw) return null;
+  try {
+    return new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`).hostname;
+  } catch {
+    return null;
+  }
+}
+
+const supabaseHost = supabaseImageHost();
 
 const nextConfig = {
   output: 'standalone',
