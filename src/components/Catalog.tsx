@@ -2,7 +2,10 @@
 
 import { useMemo, useState } from 'react';
 
+import { CategoryIcon } from '@/components/CategoryIcon';
+import { Reveal } from '@/components/Reveal';
 import { ProductCard } from '@/components/ProductCard';
+import { GridIcon, SearchIcon } from '@/components/icons';
 import { whatsappLink } from '@/lib/config';
 import type { Category, ProductWithCategory } from '@/lib/types';
 
@@ -45,11 +48,10 @@ export function Catalog({ products, categories }: Props) {
     <section id="catalog" className="container-shop scroll-mt-32 py-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-lg font-semibold tracking-tight sm:text-xl">
-            Everything in one page
-          </h2>
+          <h2 className="section-title">Everything in one page</h2>
           <p className="mt-1 text-sm text-muted">
-            {products.length} products · tap a category to filter
+            <span className="tabular-nums">{products.length}</span> products · tap a category to
+            filter
           </p>
         </div>
 
@@ -62,16 +64,16 @@ export function Catalog({ products, categories }: Props) {
             placeholder="Search products…"
             className="field pl-10"
           />
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden>
-            🔍
-          </span>
+          <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
         </label>
       </div>
 
       {/* Category chips */}
-      <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+      <div className="sticky top-16 z-20 -mx-4 mt-5 bg-sand/95 px-4 py-2 backdrop-blur sm:mx-0 sm:px-0">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5">
         <Chip active={active === 'all'} onClick={() => setActive('all')} count={products.length}>
-          🛍️ All
+          <GridIcon className="h-4 w-4" />
+          All
         </Chip>
         {categories.map((c) => (
           <Chip
@@ -80,9 +82,11 @@ export function Catalog({ products, categories }: Props) {
             onClick={() => setActive(c.id)}
             count={counts.get(c.id) ?? 0}
           >
-            {c.icon} {c.name}
+            <CategoryIcon slug={c.slug} className="h-4 w-4" />
+            {c.name}
           </Chip>
         ))}
+        </div>
       </div>
 
       {visible.length === 0 ? (
@@ -102,8 +106,10 @@ export function Catalog({ products, categories }: Props) {
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {visible.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {visible.map((product, i) => (
+            <Reveal key={product.id} index={i} className="h-full">
+              <ProductCard product={product} />
+            </Reveal>
           ))}
         </div>
       )}
@@ -127,7 +133,7 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3.5 text-sm font-medium transition ${
+      className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg border px-3.5 text-sm font-medium transition duration-200 ${
         active
           ? 'border-brand bg-brand text-white'
           : 'border-line bg-white text-ink hover:border-ink/25'

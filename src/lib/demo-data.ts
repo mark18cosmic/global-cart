@@ -7,10 +7,10 @@ import type { Category, Product } from './types';
  */
 
 export const demoCategories: Category[] = [
-  { id: '11111111-1111-4111-8111-000000000001', name: 'Fitness', slug: 'fitness', icon: '🏋️' },
-  { id: '11111111-1111-4111-8111-000000000002', name: 'Gadgets', slug: 'gadgets', icon: '🎧' },
-  { id: '11111111-1111-4111-8111-000000000003', name: 'Household', slug: 'household', icon: '🏠' },
-  { id: '11111111-1111-4111-8111-000000000004', name: 'Gifts', slug: 'gifts', icon: '🎁' },
+  { id: '11111111-1111-4111-8111-000000000001', name: 'Fitness', slug: 'fitness', icon: 'dumbbell' },
+  { id: '11111111-1111-4111-8111-000000000002', name: 'Gadgets', slug: 'gadgets', icon: 'headphones' },
+  { id: '11111111-1111-4111-8111-000000000003', name: 'Household', slug: 'household', icon: 'home' },
+  { id: '11111111-1111-4111-8111-000000000004', name: 'Gifts', slug: 'gifts', icon: 'gift' },
 ];
 
 const at = (days: number) =>

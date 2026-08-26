@@ -1,4 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img">
-  <rect width="800" height="800" fill="#F4F4F5"/>
-  <text x="400" y="400" font-size="230" text-anchor="middle" dominant-baseline="central" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif" opacity=".9">🚴</text>
+  <defs><pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#0F172A" fill-opacity=".07"/>
+    </pattern></defs>
+  <rect width="800" height="800" fill="#F5F5F6"/>
+  <rect width="800" height="800" fill="url(#d)"/>
+  <g fill="none" stroke="#7C7C86" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="495" y="185" width="90" height="56" rx="12"/>
+    <path d="M470 258 L610 258"/><path d="M540 258 L540 600"/>
+    <rect x="268" y="298" width="112" height="36" rx="18"/>
+    <path d="M324 334 L324 600"/>
+    <path d="M324 384 L540 330"/>
+    <path d="M324 600 L540 600"/>
+    <path d="M252 642 L396 642"/><path d="M324 600 L324 642"/>
+    <path d="M468 642 L612 642"/><path d="M540 600 L540 642"/>
+    <circle cx="432" cy="498" r="66"/><circle cx="432" cy="498" r="15"/>
+    <path d="M432 498 L474 540"/>
+  </g>
 </svg>

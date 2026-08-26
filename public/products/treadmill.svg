@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img">
-  <rect width="800" height="800" fill="#F4F4F5"/>
-  <text x="400" y="400" font-size="230" text-anchor="middle" dominant-baseline="central" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif" opacity=".9">🏃</text>
+  <defs><pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#0F172A" fill-opacity=".07"/>
+    </pattern></defs>
+  <rect width="800" height="800" fill="#F5F5F6"/>
+  <rect width="800" height="800" fill="url(#d)"/>
+  <g fill="none" stroke="#7C7C86" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 520 L560 520 L600 300"/>
+    <path d="M250 520 L215 560 L520 560 L560 520"/>
+    <path d="M600 300 L600 250"/>
+    <path d="M525 250 L600 250 L600 215 L525 215 Z"/>
+    <path d="M600 268 L520 268"/>
+    <circle cx="258" cy="575" r="18"/><circle cx="500" cy="575" r="18"/>
+  </g>
 </svg>

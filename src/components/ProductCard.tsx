@@ -19,7 +19,7 @@ export function ProductCard({ product }: { product: ProductWithCategory }) {
   )}) available?`;
 
   return (
-    <article className="group card relative flex flex-col overflow-hidden transition hover:shadow-lift">
+    <article className="group card relative flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-lift">
       <Link
         href={`/product/${product.slug}`}
         className="relative block aspect-square overflow-hidden bg-sand"

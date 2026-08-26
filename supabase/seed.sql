@@ -4,10 +4,10 @@
 -- upload real photos to the `product-images` bucket.
 
 insert into categories (id, name, slug, icon) values
-  ('11111111-1111-4111-8111-000000000001', 'Fitness',   'fitness',   '🏋️'),
-  ('11111111-1111-4111-8111-000000000002', 'Gadgets',   'gadgets',   '🎧'),
-  ('11111111-1111-4111-8111-000000000003', 'Household', 'household', '🏠'),
-  ('11111111-1111-4111-8111-000000000004', 'Gifts',     'gifts',     '🎁')
+  ('11111111-1111-4111-8111-000000000001', 'Fitness',   'fitness',   'dumbbell'),
+  ('11111111-1111-4111-8111-000000000002', 'Gadgets',   'gadgets',   'headphones'),
+  ('11111111-1111-4111-8111-000000000003', 'Household', 'household', 'home'),
+  ('11111111-1111-4111-8111-000000000004', 'Gifts',     'gifts',     'gift')
 on conflict (id) do update
   set name = excluded.name, slug = excluded.slug, icon = excluded.icon;
 

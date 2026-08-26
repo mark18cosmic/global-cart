@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useState, useTransition } from 'react';
 
 import { OrderConfirmed } from '@/components/OrderConfirmed';
-import { WhatsAppIcon } from '@/components/icons';
+import { BanknoteIcon, CheckIcon, LandmarkIcon, WhatsAppIcon } from '@/components/icons';
 import { placeOrder } from '@/app/checkout/actions';
 import {
   BANK_TRANSFER,
@@ -168,9 +168,17 @@ export function CheckoutForm() {
                     }`}
                   >
                     <span className="flex items-center gap-2">
-                      <span aria-hidden>{method.icon}</span>
+                      {method.icon === 'bank' ? (
+                        <LandmarkIcon className={`h-[18px] w-[18px] ${active ? 'text-brand' : 'text-muted'}`} />
+                      ) : (
+                        <BanknoteIcon className={`h-[18px] w-[18px] ${active ? 'text-brand' : 'text-muted'}`} />
+                      )}
                       <span className="text-sm font-semibold">{method.label}</span>
-                      {active && <span className="ml-auto text-xs font-medium text-brand">✓</span>}
+                      {active && (
+                        <span className="ml-auto grid h-5 w-5 place-items-center rounded-full bg-brand text-white">
+                          <CheckIcon className="h-3 w-3" />
+                        </span>
+                      )}
                     </span>
                     <span className="mt-1 block text-xs text-muted">{method.blurb}</span>
                   </button>

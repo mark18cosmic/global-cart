@@ -6,6 +6,7 @@ import { ProductBuyBox } from '@/components/ProductBuyBox';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductGallery } from '@/components/ProductGallery';
 import { MobileBuyBar } from '@/components/MobileBuyBar';
+import { BanknoteIcon, PhoneIcon, TruckIcon } from '@/components/icons';
 import { getProductBySlug, getProducts } from '@/lib/catalog';
 import { SHOP_PHONE_DISPLAY, telLink } from '@/lib/config';
 import { formatMVRShort } from '@/lib/format';
@@ -77,22 +78,22 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           <ul className="card mt-6 grid gap-2.5 p-4 text-sm">
-            <li className="flex gap-2.5">
-              <span aria-hidden>🚚</span>
+            <li className="flex items-start gap-2.5">
+              <TruckIcon className="h-[18px] w-[18px] shrink-0 text-brand" />
               <span>
                 <strong className="font-semibold">Free delivery</strong> to apartments in Male&apos;
                 &amp; Hulhumale&apos;. Other islands quoted on call.
               </span>
             </li>
-            <li className="flex gap-2.5">
-              <span aria-hidden>💵</span>
+            <li className="flex items-start gap-2.5">
+              <BanknoteIcon className="h-[18px] w-[18px] shrink-0 text-brand" />
               <span>
                 Pay <strong className="font-semibold">cash on delivery</strong> or by bank transfer —
                 no online payment needed.
               </span>
             </li>
-            <li className="flex gap-2.5">
-              <span aria-hidden>📞</span>
+            <li className="flex items-start gap-2.5">
+              <PhoneIcon className="h-[18px] w-[18px] shrink-0 text-brand" />
               <span>
                 Prefer to talk? Call{' '}
                 <a href={telLink()} className="price text-ink hover:text-brand">

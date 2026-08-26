@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 import { QuantityStepper } from '@/components/QuantityStepper';
-import { CloseIcon, WhatsAppIcon } from '@/components/icons';
+import { CartIcon, CloseIcon, WhatsAppIcon } from '@/components/icons';
 import { whatsappLink } from '@/lib/config';
 import { formatMVRShort } from '@/lib/format';
 import { cartEnquiryMessage } from '@/lib/whatsapp';
@@ -65,8 +65,8 @@ export function CartDrawer() {
 
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
-            <span className="text-5xl" aria-hidden>
-              🛒
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-sand text-muted">
+              <CartIcon className="h-7 w-7" />
             </span>
             <p className="font-display text-base font-semibold">Your cart is empty</p>
             <p className="text-sm text-muted">

@@ -1,25 +1,37 @@
+import { Reveal } from '@/components/Reveal';
+import {
+  BanknoteIcon,
+  PhoneIcon,
+  ShieldCheckIcon,
+  TruckIcon,
+} from '@/components/icons';
+
 const BADGES = [
-  { icon: '🚚', title: 'Free delivery', note: "Male' & Hulhumale' apartments" },
-  { icon: '💵', title: 'Pay on delivery', note: 'Cash or bank transfer' },
-  { icon: '📞', title: 'Confirmed by call', note: 'Before every dispatch' },
-  { icon: '🛡️', title: 'Warranty support', note: 'Local after-sales help' },
+  { Icon: TruckIcon, title: 'Free delivery', note: "Male' & Hulhumale' apartments" },
+  { Icon: BanknoteIcon, title: 'Pay on delivery', note: 'Cash or bank transfer' },
+  { Icon: PhoneIcon, title: 'Confirmed by call', note: 'Before every dispatch' },
+  { Icon: ShieldCheckIcon, title: 'Warranty support', note: 'Local after-sales help' },
 ];
 
-/** Reusable icon + label row, kept flat and monochrome. */
+/** Reusable icon + label row. Monochrome, with the icon carrying the weight. */
 export function TrustStrip() {
   return (
     <section className="container-shop pt-6">
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 lg:grid-cols-4">
-        {BADGES.map((badge) => (
-          <li key={badge.title} className="flex items-start gap-2.5">
-            <span className="text-base leading-6" aria-hidden>
-              {badge.icon}
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {BADGES.map(({ Icon, title, note }, i) => (
+          <Reveal key={title} index={i} className="h-full">
+          <li
+            className="group flex h-full items-center gap-3 rounded-xl border border-line bg-white p-3 transition-colors duration-200 hover:border-ink/20"
+          >
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand/[0.07] text-brand transition-colors duration-200 group-hover:bg-brand/[0.12]">
+              <Icon className="h-[18px] w-[18px]" />
             </span>
             <div className="min-w-0">
-              <p className="text-[13px] font-semibold leading-tight">{badge.title}</p>
-              <p className="mt-0.5 truncate text-xs text-muted">{badge.note}</p>
+              <p className="text-[13px] font-semibold leading-tight">{title}</p>
+              <p className="mt-0.5 truncate text-xs text-muted">{note}</p>
             </div>
           </li>
+          </Reveal>
         ))}
       </ul>
     </section>

@@ -66,13 +66,13 @@ export const PAYMENT_METHODS = [
     value: 'cod',
     label: 'Cash on delivery',
     blurb: 'Pay the rider in cash when your order arrives.',
-    icon: '💵',
+    icon: 'cash',
   },
   {
     value: 'transfer',
     label: 'Bank transfer',
     blurb: 'Transfer to our BML account and send the receipt on WhatsApp.',
-    icon: '🏦',
+    icon: 'bank',
   },
 ] as const;
 

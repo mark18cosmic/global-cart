@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img">
-  <rect width="800" height="800" fill="#EDEDEF"/>
-  <text x="400" y="400" font-size="190" text-anchor="middle" dominant-baseline="central" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif" opacity=".9">💆</text>
+  <defs><pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#0F172A" fill-opacity=".07"/>
+    </pattern></defs>
+  <rect width="800" height="800" fill="#EFEFF2"/>
+  
+  <g fill="none" stroke="#8E8E98" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 358 L250 418 a150 132 0 0 0 300 0 L550 358"/>
+    <rect x="206" y="248" width="88" height="112" rx="36"/>
+    <rect x="506" y="248" width="88" height="112" rx="36"/>
+    <path d="M340 528 L340 566"/><path d="M460 528 L460 566"/>
+    <circle cx="340" cy="592" r="26"/><circle cx="460" cy="592" r="26"/>
+  </g>
 </svg>
