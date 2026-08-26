@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    /* Sticky header must not cover anchored sections. */
+    scroll-padding-top: 6rem;
+    /* No `scroll-behavior: smooth` here on purpose: it defeats the App Router's
+       scroll-to-top, so a tapped product opens still scrolled down the page. */
+  }
+
+  body {
+    @apply bg-sand text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .container-shop {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+           transition active:scale-[.99] disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-brand {
+    @apply btn bg-brand text-white hover:bg-brand-dark;
+  }
+
+  .btn-outline {
+    @apply btn border border-line bg-white text-ink hover:border-ink/25 hover:bg-sand;
+  }
+
+  .btn-whatsapp {
+    @apply btn border border-line bg-white text-ink hover:border-whatsapp hover:bg-whatsapp/5;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+
+  .label {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-muted;
+  }
+
+  .price {
+    @apply font-display font-semibold tabular-nums tracking-tight;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm outline-none
+           transition placeholder:text-muted/70 focus:border-brand;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
