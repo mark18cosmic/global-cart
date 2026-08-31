@@ -198,3 +198,107 @@ export function ArrowRightIcon({ className }: IconProps) {
     </Svg>
   );
 }
+
+/* --------------------------------------------------------------- homepage -- */
+
+export function SparkleIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9 12 3.5Z" />
+      <path d="M18.5 4v2.6M17.2 5.3h2.6" />
+    </Svg>
+  );
+}
+
+export function ClockIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 1.8" />
+    </Svg>
+  );
+}
+
+export function TagIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M11.6 3.5H20v8.4l-8.7 8.7a1.6 1.6 0 0 1-2.3 0l-6.1-6.1a1.6 1.6 0 0 1 0-2.3l8.7-8.7Z" />
+      <circle cx="16.2" cy="7.8" r="1.3" />
+    </Svg>
+  );
+}
+
+export function PackageIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M20.5 7.8v8.4a1.6 1.6 0 0 1-.85 1.42l-6.9 3.72a1.6 1.6 0 0 1-1.5 0l-6.9-3.72a1.6 1.6 0 0 1-.85-1.41V7.8" />
+      <path d="m3.9 7 7.35-3.96a1.6 1.6 0 0 1 1.5 0L20.1 7l-7.35 3.96a1.6 1.6 0 0 1-1.5 0L3.9 7Z" />
+      <path d="M12 11v9.7" />
+    </Svg>
+  );
+}
+
+export function ChartIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M4 19.5h16" />
+      <path d="M7 19.5v-6M12 19.5V7M17 19.5v-9" />
+    </Svg>
+  );
+}
+
+export function UsersIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <circle cx="10" cy="8.5" r="3.4" />
+      <path d="M3.8 19.5a6.4 6.4 0 0 1 12.4 0" />
+      <path d="M16.4 5.6a3.4 3.4 0 0 1 0 6.5M18 19.5a6.5 6.5 0 0 0-1.4-4" />
+    </Svg>
+  );
+}
+
+export function PlusIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M12 5v14M5 12h14" />
+    </Svg>
+  );
+}
+
+export function TrashIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M4.5 6.5h15M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5" />
+      <path d="M6.5 6.5 7.3 19a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12.5" />
+      <path d="M10.5 10v6.5M13.5 10v6.5" />
+    </Svg>
+  );
+}
+
+export function PencilIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M16.2 3.9a2 2 0 0 1 2.9 2.9L8 17.9l-3.8 1 1-3.8L16.2 3.9Z" />
+      <path d="m14.6 5.5 3.9 3.9" />
+    </Svg>
+  );
+}
+
+export function RefreshIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M20 11.5a8 8 0 1 0-.7 4.5" />
+      <path d="M20 4.5v5h-5" />
+    </Svg>
+  );
+}
+
+export function ImageIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.2" />
+      <circle cx="9" cy="9.8" r="1.6" />
+      <path d="m4.2 17 4.4-4.3a1.6 1.6 0 0 1 2.2 0l3 3a1.6 1.6 0 0 0 2.2 0l1.6-1.5 2.2 2.1" />
+    </Svg>
+  );
+}

@@ -36,16 +36,17 @@ npm run dev                   # http://localhost:3000
 ## Connect Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. SQL editor → run `supabase/schema.sql` (tables, RLS, storage bucket).
-3. SQL editor → run `supabase/seed.sql` (categories + 10 sample products).
-4. Put the project URL and anon key into `.env.local`:
+2. Storage → create a bucket named `Images` (the schema makes it public).
+3. SQL editor → run `supabase/schema.sql` (tables, RLS, storage policies).
+4. SQL editor → run `supabase/seed.sql` (categories + 10 sample products).
+5. Put the project URL and publishable (anon) key into `.env.local`:
 
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
    ```
 
-5. Authentication → Users → add a staff user, then sign in at `/admin/login`.
+6. Authentication → Users → add a staff user, then sign in at `/admin/login`.
 
 With the vars blank the site runs in **demo mode**: the bundled catalog renders and
 checkout still produces an order reference and a WhatsApp message, but nothing is
@@ -57,7 +58,7 @@ persisted. Add the vars and the same screens read and write Postgres.
 | --- | --- | --- |
 | `categories`, `products` | read | full write |
 | `orders`, `order_items` | insert only | read + update |
-| `product-images` bucket | read | upload |
+| `Images` bucket | read | upload |
 
 ---
 
@@ -87,10 +88,17 @@ Bank details and delivery zones live in the same file.
 
 `/admin` is gated by Supabase Auth (enforced in `src/middleware.ts`).
 
-- `/admin` — incoming orders, customer details, line items, status changes
-  (pending → confirmed → delivered / cancelled)
-- `/admin/products` — add, edit, delete products; image uploads go straight to the
-  `product-images` Storage bucket
+- `/admin` — dashboard: order count, order value, products live, low stock, plus the
+  orders still waiting to be confirmed
+- `/admin/orders` — the order queue. Filter by status, search by name / phone /
+  `GC-` reference, call or WhatsApp the customer in one tap, and move an order
+  along with a single **Mark confirmed → Mark delivered** button. Status writes are
+  optimistic and roll back if Supabase rejects them.
+- `/admin/products` — add, edit and delete products. Star toggles the homepage hero
+  without opening the form; photo uploads go straight to the `Images` Storage bucket
+  and the first photo becomes the cover.
+- `/admin/categories` — add, rename (click the name, it saves on blur) and delete the
+  filter chips customers tap on the storefront.
 
 ---
 
@@ -102,6 +110,9 @@ Bank details and delivery zones live in the same file.
 3. Deploy. `next.config.mjs` whitelists your Supabase storage host for `next/image`
    automatically from the URL.
 
+`NEXT_PUBLIC_SITE_URL` may be omitted on Vercel — `src/lib/config.ts` falls back to
+`VERCEL_PROJECT_PRODUCTION_URL`. Set it once you point a custom domain at the shop.
+
 ---
 
 ## Layout
@@ -109,16 +120,16 @@ Bank details and delivery zones live in the same file.
 ```
 src/
   app/
-    page.tsx                 hero + trust strip + single-page catalog
+    page.tsx                 hero, marquee, categories, catalog, steps, reviews
     product/[slug]/          detail, gallery, mobile buy bar
     checkout/                form, server action, WhatsApp hand-off
-    admin/                   login, orders, product manager
+    admin/                   login, dashboard, orders, products, categories
     sitemap.ts robots.ts opengraph-image.tsx
   components/                storefront + admin UI
   lib/                       config, catalog reads, formatting, WhatsApp messages
   store/cart.ts              zustand cart, persisted to localStorage
 supabase/
-  schema.sql                 tables, RLS, storage bucket
+  schema.sql                 tables, RLS, `Images` storage policies
   seed.sql                   sample catalog (mirrors src/lib/demo-data.ts)
 ```
 

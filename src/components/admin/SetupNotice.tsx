@@ -7,10 +7,13 @@ export function SetupNotice() {
           Create a project at <code>supabase.com</code>.
         </li>
         <li>
+          Create a public Storage bucket named <code>Images</code> for product photos.
+        </li>
+        <li>
           Run <code>supabase/schema.sql</code> then <code>supabase/seed.sql</code> in the SQL editor.
         </li>
         <li>
-          Put the project URL and anon key in <code>.env.local</code>.
+          Put the project URL and publishable (anon) key in <code>.env.local</code>.
         </li>
         <li>Add a staff user under Authentication → Users, then sign in here.</li>
       </ol>

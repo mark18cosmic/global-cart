@@ -22,8 +22,10 @@ export default async function AdminProductsPage() {
 
   return (
     <div className="container-shop py-8">
-      <h1 className="font-display text-lg font-semibold">Products</h1>
-      <p className="mt-1 text-sm text-muted">Add, edit and remove catalog items.</p>
+      <h1 className="font-display text-xl font-bold tracking-tight">Products</h1>
+      <p className="mt-1 text-sm text-muted">
+        Add, edit and remove catalog items. Changes show on the storefront within a minute.
+      </p>
 
       <div className="mt-5">
         <ProductManager

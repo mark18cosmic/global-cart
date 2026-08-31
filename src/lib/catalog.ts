@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { demoCategories, demoProducts } from './demo-data';
-import { createClient, supabaseConfigured } from './supabase/server';
+import { createPublicClient, supabaseConfigured } from './supabase/public';
 import type { Category, Product, ProductWithCategory } from './types';
 
 /**
@@ -9,15 +9,28 @@ import type { Category, Product, ProductWithCategory } from './types';
  * back to the bundled demo catalog so the storefront is never empty.
  */
 
+/** Postgres `numeric` arrives as a string over PostgREST; the UI wants numbers. */
+function normalise(row: Product): Product {
+  return {
+    ...row,
+    price: Number(row.price),
+    stock: Number(row.stock),
+    images: row.images ?? [],
+  };
+}
+
 function withCategory(products: Product[], categories: Category[]): ProductWithCategory[] {
   const byId = new Map(categories.map((c) => [c.id, c]));
-  return products.map((p) => ({ ...p, category: p.category_id ? byId.get(p.category_id) ?? null : null }));
+  return products.map((p) => ({
+    ...normalise(p),
+    category: p.category_id ? byId.get(p.category_id) ?? null : null,
+  }));
 }
 
 export async function getCategories(): Promise<Category[]> {
   if (!supabaseConfigured) return demoCategories;
 
-  const { data, error } = await createClient().from('categories').select('*').order('name');
+  const { data, error } = await createPublicClient().from('categories').select('*').order('name');
   if (error || !data?.length) return demoCategories;
   return data as Category[];
 }
@@ -27,7 +40,7 @@ export async function getProducts(): Promise<ProductWithCategory[]> {
 
   if (!supabaseConfigured) return withCategory(demoProducts, categories);
 
-  const { data, error } = await createClient()
+  const { data, error } = await createPublicClient()
     .from('products')
     .select('*')
     .order('is_featured', { ascending: false })

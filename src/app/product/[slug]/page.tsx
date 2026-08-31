@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { CategoryIcon } from '@/components/CategoryIcon';
 import { ProductBuyBox } from '@/components/ProductBuyBox';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductGallery } from '@/components/ProductGallery';
 import { MobileBuyBar } from '@/components/MobileBuyBar';
+import { Reveal } from '@/components/Reveal';
 import { BanknoteIcon, PhoneIcon, TruckIcon } from '@/components/icons';
 import { getProductBySlug, getProducts } from '@/lib/catalog';
 import { SHOP_PHONE_DISPLAY, telLink } from '@/lib/config';
@@ -62,8 +64,9 @@ export default async function ProductPage({ params }: Props) {
 
         <div>
           {product.category && (
-            <p className="label">
-              {product.category.icon} {product.category.name}
+            <p className="label inline-flex items-center gap-1.5">
+              <CategoryIcon slug={product.category.slug} className="h-3.5 w-3.5" />
+              {product.category.name}
             </p>
           )}
 
@@ -112,8 +115,10 @@ export default async function ProductPage({ params }: Props) {
             More in {product.category?.name ?? 'the shop'}
           </h2>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {related.map((p, i) => (
+              <Reveal key={p.id} index={i} className="h-full">
+                <ProductCard product={p} />
+              </Reveal>
             ))}
           </div>
         </section>

@@ -99,17 +99,100 @@ create policy "staff read order items"
 
 -- -------------------------------------------------------------- storage -----
 
+-- Product photos live in the `Images` bucket (created in the dashboard).
+-- It must be public so <Image> can render the URLs without signing.
 insert into storage.buckets (id, name, public)
-values ('product-images', 'product-images', true)
-on conflict (id) do nothing;
+values ('Images', 'Images', true)
+on conflict (id) do update set public = true;
 
 drop policy if exists "product images are public" on storage.objects;
 create policy "product images are public"
   on storage.objects for select
-  using (bucket_id = 'product-images');
+  using (bucket_id = 'Images');
 
 drop policy if exists "staff upload product images" on storage.objects;
 create policy "staff upload product images"
   on storage.objects for all to authenticated
-  using (bucket_id = 'product-images')
-  with check (bucket_id = 'product-images');
+  using (bucket_id = 'Images')
+  with check (bucket_id = 'Images');
+
+-- ------------------------------------------------------------ place_order ---
+
+-- Customers may insert an order but may not read one back, so PostgREST's
+-- `insert(...).select()` (INSERT ... RETURNING) trips the missing SELECT policy.
+-- This function is the checkout path instead: one transaction, so an order can
+-- never be left without its items, and prices are read from `products` here
+-- rather than trusted from the browser.
+create or replace function public.place_order(
+  p_customer_name  text,
+  p_phone          text,
+  p_address        text,
+  p_zone           text,
+  p_notes          text,
+  p_payment_method text,
+  p_items          jsonb
+)
+returns table (order_id uuid, order_total numeric)
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_order_id uuid;
+  v_total    numeric(10,2);
+  v_lines    jsonb;
+begin
+  if coalesce(length(btrim(p_customer_name)), 0) < 2 then
+    raise exception 'A name is required.';
+  end if;
+  if coalesce(length(btrim(p_address)), 0) < 5 then
+    raise exception 'A delivery address is required.';
+  end if;
+  if p_payment_method not in ('cod', 'transfer') then
+    raise exception 'Unknown payment method.';
+  end if;
+  if p_items is null or jsonb_array_length(p_items) = 0 then
+    raise exception 'The cart is empty.';
+  end if;
+
+  -- Quantities are clamped, and prices come from `products` — never the payload.
+  select coalesce(
+           jsonb_agg(jsonb_build_object(
+             'product_id', p.id,
+             'quantity',   least(99, greatest(1, (item->>'quantity')::integer)),
+             'unit_price', p.price
+           )),
+           '[]'::jsonb
+         )
+    into v_lines
+    from jsonb_array_elements(p_items) as item
+    join products p on p.id = (item->>'product_id')::uuid;
+
+  if jsonb_array_length(v_lines) <> jsonb_array_length(p_items) then
+    raise exception 'One of the items is no longer available.';
+  end if;
+
+  select sum((l->>'quantity')::integer * (l->>'unit_price')::numeric)
+    into v_total
+    from jsonb_array_elements(v_lines) as l;
+
+  insert into orders (customer_name, phone, address, zone, notes, payment_method, total)
+  values (btrim(p_customer_name), btrim(p_phone), btrim(p_address),
+          nullif(btrim(coalesce(p_zone, '')), ''), nullif(btrim(coalesce(p_notes, '')), ''),
+          p_payment_method, v_total)
+  returning id into v_order_id;
+
+  insert into order_items (order_id, product_id, quantity, unit_price)
+  select v_order_id,
+         (l->>'product_id')::uuid,
+         (l->>'quantity')::integer,
+         (l->>'unit_price')::numeric
+    from jsonb_array_elements(v_lines) as l;
+
+  return query select v_order_id, v_total;
+end;
+$$;
+
+revoke all on function public.place_order(text, text, text, text, text, text, jsonb) from public;
+grant execute on function public.place_order(text, text, text, text, text, text, jsonb)
+  to anon, authenticated;
