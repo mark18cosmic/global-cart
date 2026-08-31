@@ -49,12 +49,6 @@ export function ProductCard({ product }: { product: ProductWithCategory }) {
           />
         )}
 
-        {/* Warms the image on hover without washing out the product. */}
-        <span
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-brand/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-
         {soldOut ? (
           <span className="absolute left-2 top-2 rounded bg-ink/85 px-2 py-1 text-[11px] font-semibold text-white">
             Sold out

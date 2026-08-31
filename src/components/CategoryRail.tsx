@@ -6,12 +6,12 @@ import { ArrowRightIcon } from '@/components/icons';
 import { focusCatalog } from '@/store/catalog-filter';
 import type { Category, ProductWithCategory } from '@/lib/types';
 
-/** A tint per category so the rail has colour without the rest of the page shouting. */
+/** A flat tint per category so the rail has colour without the page shouting. */
 const TINTS: Record<string, string> = {
-  fitness: 'from-brand/15 to-brand/[0.03]',
-  gadgets: 'from-brand-light/20 to-brand-light/[0.03]',
-  household: 'from-accent/20 to-accent/[0.04]',
-  gifts: 'from-whatsapp/20 to-whatsapp/[0.04]',
+  fitness: 'bg-brand/[0.07]',
+  gadgets: 'bg-brand-light/[0.09]',
+  household: 'bg-accent/[0.09]',
+  gifts: 'bg-whatsapp/[0.09]',
 };
 
 /**
@@ -58,8 +58,8 @@ export function CategoryRail({
             >
               <span
                 aria-hidden
-                className={`absolute inset-0 bg-gradient-to-br ${
-                  TINTS[category.slug] ?? 'from-brand/10 to-transparent'
+                className={`absolute inset-0 ${
+                  TINTS[category.slug] ?? 'bg-brand/[0.07]'
                 } opacity-70 transition-opacity duration-300 group-hover:opacity-100`}
               />
 

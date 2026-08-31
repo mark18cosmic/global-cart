@@ -3,9 +3,7 @@ import { CategoryRail } from '@/components/CategoryRail';
 import { Hero } from '@/components/Hero';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Reveal } from '@/components/Reveal';
-import { Testimonials } from '@/components/Testimonials';
 import { TrustStrip } from '@/components/TrustStrip';
-import { ValueMarquee } from '@/components/ValueMarquee';
 import { ArrowRightIcon, PhoneIcon, WhatsAppIcon } from '@/components/icons';
 import { getCategories, getFeaturedProducts, getProducts } from '@/lib/catalog';
 import { SHOP_PHONE_DISPLAY, telLink, whatsappLink } from '@/lib/config';
@@ -22,20 +20,18 @@ export default async function HomePage() {
   return (
     <>
       <Hero products={featured} />
-      <ValueMarquee />
       <TrustStrip />
       <CategoryRail categories={categories} products={products} />
       <Catalog products={products} categories={categories} />
       <HowItWorks />
-      <Testimonials />
 
       {/* Closing call to action — the last thing on the page is a way to reach a human. */}
       <section className="container-shop py-12">
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-brand-wash p-7 sm:p-10">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-brand-soft p-7 sm:p-10">
             <span
               aria-hidden
-              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 animate-drift rounded-full bg-brand/20 blur-3xl"
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 animate-drift rounded-full border border-brand/10"
             />
 
             <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">

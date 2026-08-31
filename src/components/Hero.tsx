@@ -52,16 +52,17 @@ export function Hero({ products }: { products: ProductWithCategory[] }) {
   const product = products[index] ?? products[0];
 
   return (
-    <section className="relative overflow-hidden bg-brand-wash">
-      {/* Drifting blobs. Purely decorative, and they stop under reduced motion. */}
+    <section className="relative overflow-hidden border-b border-line bg-brand-soft">
+      {/* Outlined rings, drifting slowly. Decorative only, and they hold still
+          under prefers-reduced-motion. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <span className="absolute -left-24 -top-28 h-72 w-72 animate-drift rounded-full bg-brand/20 blur-3xl" />
+        <span className="absolute -left-24 -top-28 h-72 w-72 animate-drift rounded-full border border-brand/10" />
         <span
-          className="absolute -right-16 top-10 h-80 w-80 animate-drift rounded-full bg-accent/20 blur-3xl"
+          className="absolute -right-20 top-6 h-80 w-80 animate-drift rounded-full border border-brand/10"
           style={{ animationDelay: '-6s' }}
         />
         <span
-          className="absolute bottom-0 left-1/3 h-64 w-64 animate-drift rounded-full bg-brand-light/20 blur-3xl"
+          className="absolute -bottom-24 left-1/3 h-64 w-64 animate-drift rounded-full border border-brand/10"
           style={{ animationDelay: '-12s' }}
         />
       </div>

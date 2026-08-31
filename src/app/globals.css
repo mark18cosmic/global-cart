@@ -121,17 +121,4 @@
   }
 }
 
-@layer utilities {
-  /* Soft indigo wash used behind the hero and the closing call-to-action. */
-  .bg-brand-wash {
-    background-image:
-      radial-gradient(120% 120% at 0% 0%, rgba(124, 103, 200, 0.16) 0%, transparent 55%),
-      radial-gradient(100% 100% at 100% 0%, rgba(240, 162, 60, 0.14) 0%, transparent 50%),
-      linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
-  }
-
-  /* Marquee pauses when a pointer rests on it, so the text stays readable. */
-  .pause-on-hover:hover > * {
-    animation-play-state: paused;
-  }
-}
+@layer utilities {}

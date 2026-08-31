@@ -43,7 +43,7 @@ export function HowItWorks() {
       <div className="relative mt-9">
         <span
           aria-hidden
-          className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-line to-transparent lg:block"
+          className="absolute left-[12.5%] right-[12.5%] top-6 hidden h-px bg-line lg:block"
         />
 
         <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">

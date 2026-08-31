@@ -74,10 +74,6 @@ const config: Config = {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(100%)' },
         },
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
       },
       animation: {
         'fade-in': 'fade-in .25s ease-out both',
@@ -88,7 +84,6 @@ const config: Config = {
         drift: 'drift 18s ease-in-out infinite',
         float: 'float 4s ease-in-out infinite',
         shimmer: 'shimmer 1.8s ease-in-out infinite',
-        marquee: 'marquee 32s linear infinite',
       },
     },
   },
